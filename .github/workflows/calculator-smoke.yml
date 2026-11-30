@@ -10,7 +10,7 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Check the static example and page scripts in Chrome
         working-directory: Website
         shell: bash
@@ -41,7 +41,7 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/smoke.html -o /dev/null
           google-chrome --headless --disable-gpu --no-sandbox --disable-background-networking \
-            --host-resolver-rules='MAP * ~NOTFOUND, EXCLUDE localhost' --virtual-time-budget=6000 \
+            --host-resolver-rules='MAP * ~NOTFOUND, EXCLUDE 127.0.0.1' --virtual-time-budget=6000 \
             --dump-dom http://127.0.0.1:8765/smoke.html > /tmp/calculator-dom.html
           grep -o 'data-errors="[^"]*"' /tmp/calculator-dom.html || true
           grep -q 'data-smoke="passed"' /tmp/calculator-dom.html
