@@ -20,7 +20,7 @@ jobs:
           page = Path("index.html").read_text()
           page = page.replace("<head>", """<head><script>
           window.smokeErrors = [];
-          window.addEventListener('error', e => smokeErrors.push(e.message));
+          window.addEventListener('error', e => smokeErrors.push(e.error?.stack || e.message));
           </script>""", 1)
           page = page.replace("</body>", """<script>
           window.addEventListener('load', () => setTimeout(() => {
