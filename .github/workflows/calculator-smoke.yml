@@ -1,0 +1,47 @@
+name: Check the calculator page
+on:
+  push:
+    branches: [maintenance/jquery-3-7-1]
+  pull_request:
+    paths: ['Website/**', '.github/workflows/calculator-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the static example and page scripts in Chrome
+        working-directory: Website
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("index.html").read_text()
+          page = page.replace("<head>", """<head><script>
+          window.smokeErrors = [];
+          window.addEventListener('error', e => smokeErrors.push(e.error?.stack || e.message));
+          </script>""", 1)
+          page = page.replace("</body>", """<script>
+          window.addEventListener('load', () => setTimeout(() => {
+            const calculate = document.querySelector('.pricing__feature-list a');
+            calculate.click();
+            const price = document.querySelector('.pricing__feature-list b').textContent;
+            const ok = price.trim() === 'Calculated Tip: $10.00'
+              && location.hash === '#explore' && jQuery.fn.jquery === '3.7.1'
+              && typeof jQuery.fn.stellar === 'function' && smokeErrors.length === 0;
+            document.body.dataset.smoke = ok ? 'passed' : 'failed';
+            document.body.dataset.errors = JSON.stringify(smokeErrors);
+          }, 1000));
+          </script></body>""", 1)
+          Path("smoke.html").write_text(page)
+          PY
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/calculator-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/smoke.html -o /dev/null
+          google-chrome --headless --disable-gpu --no-sandbox --disable-background-networking \
+            --host-resolver-rules='MAP * ~NOTFOUND, EXCLUDE 127.0.0.1' --virtual-time-budget=6000 \
+            --dump-dom http://127.0.0.1:8765/smoke.html > /tmp/calculator-dom.html
+          grep -o 'data-errors="[^"]*"' /tmp/calculator-dom.html || true
+          grep -q 'data-smoke="passed"' /tmp/calculator-dom.html
