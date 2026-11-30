@@ -1,21 +1,13 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+This is historical coursework and is not actively maintained. No version is currently supported for production deployment or guaranteed security updates.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+The bundled front-end libraries are legacy versions. Do not deploy this project publicly until the dependencies and application behavior have been reviewed and updated.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-Use this section to tell people how to report a vulnerability.
+Use a private vulnerability report on the repository Security tab if available. Otherwise, open a public issue requesting a private contact channel, without including exploit details, credentials, or personal data.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+No response or remediation SLA is guaranteed for this historical project.
