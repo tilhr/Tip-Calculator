@@ -1,5 +1,20 @@
-# Tip-Calculator
-A Javascript Project
+# Tip Calculator
 
+> **Status:** Historical JavaScript coursework (2020); not actively maintained.
 
-AUTHORS: Daniel Dy Liacco, Eric Chung, & Tyler Rodgers
+A collaborative web project by Daniel Dy Liacco, Eric Chung and Tyler Rodgers.
+
+## Repository contents
+
+- [Website](Website/index.html): static web project.
+- [Requirements](Requirements.pdf): original project requirements.
+- [Resources](Resources/): original design assets.
+- [License](LICENSE): MIT.
+
+## Running locally
+
+Inspect the source or open `Website/index.html` in a local browser. The repository has no maintained package manifest, automated tests or deployment pipeline.
+
+## Security and maintenance
+
+The site bundles legacy third-party JavaScript libraries. Do not deploy it publicly without reviewing and updating those dependencies, testing compatibility and verifying all forms and external integrations. See [SECURITY.md](SECURITY.md).
