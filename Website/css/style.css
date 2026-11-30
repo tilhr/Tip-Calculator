@@ -1012,7 +1012,18 @@ h1, h2, h3, h4, h5, h6 {
   background: #2699fb !important;
 }
 
+section[data-section] {
+  scroll-margin-top: 55px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 .nav-toggle {
+  background: transparent;
+  border: 0;
   width: 25px;
   height: 25px;
   cursor: pointer;
@@ -1024,6 +1035,10 @@ h1, h2, h3, h4, h5, h6 {
 .nav-toggle:hover, .nav-toggle:focus, .nav-toggle:active {
   outline: none;
   border-bottom: none !important;
+}
+.nav-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 .nav-toggle i {
   position: relative;
@@ -1103,7 +1118,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 25px;
   border-bottom: none !important;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .nav-toggle {
     display: block;
   }

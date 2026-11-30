@@ -1,7 +1,8 @@
 name: Check the calculator page
 on:
   push:
-    branches: [maintenance/jquery-3-7-1]
+    branches: [master]
+    paths: ['Website/**', '.github/workflows/calculator-smoke.yml']
   pull_request:
     paths: ['Website/**', '.github/workflows/calculator-smoke.yml']
 permissions:
@@ -9,8 +10,11 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Check the static example and page scripts in Chrome
         working-directory: Website
         shell: bash
@@ -24,10 +28,18 @@ jobs:
           </script>""", 1)
           page = page.replace("</body>", """<script>
           window.addEventListener('load', () => setTimeout(() => {
+            const toggle = document.querySelector('.js-nav-toggle');
+            const menu = document.getElementById('navbar');
+            const visible = el => el.getClientRects().length > 0;
+            const closed = visible(toggle) && !visible(menu);
+            toggle.click();
+            const opened = visible(menu) && toggle.getAttribute('aria-expanded') === 'true';
+            menu.querySelector('a[href="#explore"]').click();
+            const closedAgain = !visible(menu) && toggle.getAttribute('aria-expanded') === 'false';
             const calculate = document.querySelector('.pricing__feature-list a');
             calculate.click();
             const price = document.querySelector('.pricing__feature-list b').textContent;
-            const ok = price.trim() === 'Calculated Tip: $10.00'
+            const ok = closed && opened && closedAgain && price.trim() === 'Calculated Tip: $10.00'
               && location.hash === '#explore' && jQuery.fn.jquery === '3.7.1'
               && typeof jQuery.fn.stellar === 'function' && smokeErrors.length === 0;
             document.body.dataset.smoke = ok ? 'passed' : 'failed';
@@ -41,7 +53,7 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/smoke.html -o /dev/null
           google-chrome --headless --disable-gpu --no-sandbox --disable-background-networking \
-            --host-resolver-rules='MAP * ~NOTFOUND, EXCLUDE 127.0.0.1' --virtual-time-budget=6000 \
+            --window-size=600,800 --host-resolver-rules='MAP * ~NOTFOUND, EXCLUDE 127.0.0.1' --virtual-time-budget=6000 \
             --dump-dom http://127.0.0.1:8765/smoke.html > /tmp/calculator-dom.html
           grep -o 'data-errors="[^"]*"' /tmp/calculator-dom.html || true
           grep -q 'data-smoke="passed"' /tmp/calculator-dom.html
