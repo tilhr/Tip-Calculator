@@ -13,7 +13,7 @@ A collaborative web project by Daniel Dy Liacco, Eric Chung and Tyler Rodgers.
 
 ## Running locally
 
-Inspect the source or open `Website/index.html` in a local browser. The repository has no maintained package manifest, automated tests or deployment pipeline.
+Inspect the source or open `Website/index.html` in a local browser. The site runs as static HTML. GitHub Actions opens the calculator in Chrome and checks the displayed $10.00 example, section link, mobile menu, and page scripts.
 
 ## Security and maintenance
 

@@ -23,48 +23,23 @@
 
 
 
-	// Burger Menu
-	var burgerMenu = function() {
+	// Keep the mobile menu and its toggle in sync. Links use normal browser navigation.
+	var pageMenu = function() {
+		var menu = $('#navbar');
+		var toggle = $('.js-nav-toggle');
 
-		$('body').on('click', '.js-fh5co-nav-toggle', function(event){
+		function setOpen(open) {
+			menu.toggleClass('in', open);
+			toggle.toggleClass('active', open).attr('aria-expanded', String(open));
+		}
 
-			event.preventDefault();
-
-			if ( $('#navbar').is(':visible') ) {
-				$(this).removeClass('active');
-			} else {
-				$(this).addClass('active');	
-			}
-
+		toggle.on('click', function() {
+			setOpen(!menu.hasClass('in'));
 		});
 
-	};
-
-
-	// Page Nav
-	var clickMenu = function() {
-
-		$('#navbar a:not([class="external"])').click(function(event){
-			var section = $(this).data('nav-section'),
-				navbar = $('#navbar');
-
-				if ( $('[data-section="' + section + '"]').length ) {
-			    	$('html, body').animate({
-			        	scrollTop: $('[data-section="' + section + '"]').offset().top - 55
-			    	}, 500);
-			   }
-
-		    if ( navbar.is(':visible')) {
-		    	navbar.removeClass('in');
-		    	navbar.attr('aria-expanded', 'false');
-		    	$('.js-fh5co-nav-toggle').removeClass('active');
-		    }
-
-		    event.preventDefault();
-		    return false;
+		menu.on('click', 'a', function() {
+			setOpen(false);
 		});
-
-
 	};
 
 	// Reflect scrolling in navigation
@@ -184,8 +159,7 @@
 	$(function(){
 
 		parallax();
-		burgerMenu();
-		clickMenu();
+		pageMenu();
 		windowScroll();
 		navigationSection();
 		counterWayPoint();
